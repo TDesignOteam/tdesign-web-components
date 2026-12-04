@@ -67,6 +67,11 @@
 
     // 右侧对齐
     &.right {
+      &.@{prefix}-chat__item__role--assistant .@{prefix}-chat__item__content__slot {
+        display: flex;
+        justify-content: flex-end;
+      }
+
       .@{prefix}-chat__item__avatar {
         order: 2;
 
