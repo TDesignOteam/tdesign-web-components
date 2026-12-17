@@ -1,7 +1,7 @@
 import { getClassPrefix } from '@tdesign/web-components-shared/_util/classname';
 import { setExportparts } from '@tdesign/web-components-shared/_util/dom';
 import MermaidPlugin from 'cherry-markdown/dist/addons/cherry-code-block-mermaid-plugin.esm.js';
-import CherryStream from 'cherry-markdown/dist/cherry-markdown.stream.esm.js';
+import CherryStream, { type SyntaxHookBase } from 'cherry-markdown/dist/cherry-markdown.stream.esm.js';
 import { merge } from 'lodash-es';
 import { Component, createRef, signal, tag } from 'omi';
 
@@ -104,7 +104,8 @@ export default class ChatCherryMDContent extends Component<TdChatMarkdownContent
       },
       customSyntax: {
         AddPart: {
-          syntaxClass: AddPartHook,
+          // Cherry 预览版的 createSyntaxHook 返回类型遗漏了继承的基类成员。
+          syntaxClass: AddPartHook as typeof AddPartHook & typeof SyntaxHookBase,
           before: 'frontMatter',
         },
       },

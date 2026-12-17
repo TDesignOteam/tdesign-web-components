@@ -3,7 +3,7 @@ import '@tdesign/web-components-chat/chatbot';
 import type { AIMessageContent, ChatMessagesData, SSEChunkData } from '@tdesign/web-components-chat/chat-engine';
 import type { TdChatMarkdownContentProps, TdChatMessageProps } from '@tdesign/web-components-chat/chat-message';
 import type { TdChatMessageConfig } from '@tdesign/web-components-chat/chatbot';
-import CherryStream from 'cherry-markdown/dist/cherry-markdown.stream.esm.js';
+import CherryStream, { type SyntaxHookBase } from 'cherry-markdown/dist/cherry-markdown.stream.esm.js';
 import { Component } from 'omi';
 
 import { getDemoSSEPayload, parseImageData } from './sse';
@@ -138,7 +138,8 @@ const mdConfig: TdChatMarkdownContentProps = {
       },
       customSyntax: {
         colorTextHook: {
-          syntaxClass: colorText,
+          // Cherry 预览版的 createSyntaxHook 返回类型遗漏了继承的基类成员。
+          syntaxClass: colorText as typeof colorText & typeof SyntaxHookBase,
           force: false,
         },
       },
