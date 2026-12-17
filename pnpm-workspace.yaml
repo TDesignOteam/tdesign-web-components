@@ -17,7 +17,7 @@ catalogs:
   runtime:
     '@popperjs/core': ^2.11.8
     '@tdesign/ai-chat-engine': ^0.1.1
-    cherry-markdown: 0.11.8
+    cherry-markdown: https://pkg.pr.new/cherry-markdown@2029
     classnames: ^2.5.1
     clsx: ^2.1.1
     dayjs: ^1.11.21
