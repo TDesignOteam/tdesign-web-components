@@ -1,37 +1,57 @@
 // @vitest-environment jsdom
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { beforeAll, describe, expect, test } from 'vitest';
+import CherryStream from 'cherry-markdown/dist/cherry-markdown.stream.esm.js';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-describe('Chat Markdown SVG layout', () => {
-  beforeAll(() => {
-    // jsdom 只验证选择器作用范围和样式声明，不计算实际滚动距离。
-    const source = readFileSync(resolve(__dirname, '../chat-message/style/chat-content.less'), 'utf8');
-    const style = document.createElement('style');
-    style.textContent = source.match(/\.cherry-markdown[^{]*md_svg[^{]*\{[^}]*\}/)?.[0] ?? '';
-    document.head.append(style);
-    return () => style.remove();
-  });
+import { AddPartHook } from '../chat-message/md/utils';
 
-  test.each(['200%', '3000'])('keeps a %s SVG scrollable inside its own block', (width) => {
-    document.body.innerHTML = `<section class="cherry-markdown">
-      <div data-sign="block"><svg part="md_svg" width="${width}"></svg></div>
-    </section>`;
-    const block = document.querySelector('div')!;
-    expect(getComputedStyle(block).maxWidth).toBe('100%');
-    expect(getComputedStyle(block).overflowX).toBe('auto');
-    expect(getComputedStyle(block.firstElementChild!).overflowX).not.toBe('auto');
-  });
+describe('Chat Markdown SVG rendering', () => {
+  let md: CherryStream;
+  let host: HTMLElement;
 
-  test('leaves inline icons, mixed blocks and non-Markdown SVGs alone', () => {
-    document.body.innerHTML = `<section class="cherry-markdown">
-      <p data-sign="inline">前文 <svg part="md_svg"></svg> 后文</p>
-      <div data-sign="mixed"><span>文字</span><svg part="md_svg"></svg></div>
-      <div data-sign="plugin"><svg></svg></div>
-    </section>
-    <div data-sign="outside"><svg part="md_svg"></svg></div>`;
-    document.querySelectorAll('[data-sign]').forEach((node) => {
-      expect(getComputedStyle(node).overflowX).not.toBe('auto');
+  beforeEach(() => {
+    host = document.createElement('div');
+    document.body.append(host);
+    md = new CherryStream({
+      el: host,
+      engine: {
+        global: { flowSessionContext: true },
+        customSyntax: { AddPart: { syntaxClass: AddPartHook, before: 'frontMatter' } },
+      },
     });
+  });
+
+  afterEach(() => {
+    md.destroy();
+    host.remove();
+  });
+
+  test('renders inline SVG with the surrounding text and Chat parts', () => {
+    md.setMarkdown('前文 <svg width="20" height="20"><circle cx="10" cy="10" r="8"/></svg> 后文');
+    const svg = host.querySelector('svg[part="md_svg"]');
+    expect(svg?.querySelector('circle[part="md_circle"]')?.getAttribute('r')).toBe('8');
+    expect(svg?.previousSibling?.textContent?.trim()).toBe('前文');
+    expect(svg?.nextSibling?.textContent?.trim()).toBe('后文');
+  });
+
+  test('renders completed shapes before the closing tag and keeps them after completion', () => {
+    const first = '<svg width="1500" height="30"><rect width="1500" height="30"/>';
+    const second = first + '<circle cx="10" cy="10" r="5"/>';
+    md.setMarkdown(first);
+    expect(host.querySelector('svg[part="md_svg"] > rect')?.getAttribute('width')).toBe('1500');
+    for (const frame of [second, second + '</svg>']) {
+      md.setMarkdown(frame);
+      expect(host.querySelectorAll('svg[part="md_svg"]')).toHaveLength(1);
+      expect(host.querySelectorAll('svg[part="md_svg"] > rect + circle')).toHaveLength(1);
+      expect(md.getMarkdown()).toBe(frame);
+    }
+  });
+
+  test('keeps fenced SVG as code while streaming', () => {
+    const source = '<svg width="20"><rect width="20" height="20"/></svg>';
+    for (const end of ['', '\n```']) {
+      md.setMarkdown('```html\n' + source + end);
+      expect(host.querySelector('pre code')?.textContent).toContain(source);
+      expect(host.querySelector('svg[part="md_svg"]')).toBeNull();
+    }
   });
 });
