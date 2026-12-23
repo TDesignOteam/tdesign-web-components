@@ -28,6 +28,12 @@
         background-color: transparent;
       }
 
+      // 仅让独立 SVG 的块容器滚动，保留图元坐标和行内排版。
+      .cherry-markdown div[data-sign]:has(> svg[part="md_svg"]:only-child) {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
       .cherry-previewer-codeBlock-hover-handler {
         & > div {
           display: var(--td-chat-md-code-button-display);
