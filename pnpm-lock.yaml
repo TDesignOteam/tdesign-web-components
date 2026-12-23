@@ -13,8 +13,8 @@ catalogs:
       specifier: ^0.1.1
       version: 0.1.1
     cherry-markdown:
-      specifier: https://pkg.pr.new/cherry-markdown@2029
-      version: 0.0.0-preview-c31b252
+      specifier: https://pkg.pr.new/cherry-markdown@2060
+      version: 0.0.0-preview-9afc6b6
     classnames:
       specifier: ^2.5.1
       version: 2.5.1
@@ -232,7 +232,7 @@ importers:
         version: 0.1.1(immer@10.2.0)
       cherry-markdown:
         specifier: catalog:runtime
-        version: https://pkg.pr.new/cherry-markdown@2029
+        version: https://pkg.pr.new/cherry-markdown@2060
       immer:
         specifier: catalog:runtime
         version: 10.2.0
@@ -305,7 +305,7 @@ importers:
         version: link:../tdesign-web-components
       cherry-markdown:
         specifier: catalog:runtime
-        version: https://pkg.pr.new/cherry-markdown@2029
+        version: https://pkg.pr.new/cherry-markdown@2060
       clsx:
         specifier: catalog:runtime
         version: 2.1.1
@@ -1657,9 +1657,9 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
-  cherry-markdown@https://pkg.pr.new/cherry-markdown@2029:
-    resolution: {integrity: sha512-bXzTyu0m/3li8WVU6gDQ8BroJuGZxVo6kNwz76aXVFaDPTr+lYz/TBq78phrPXIq3Os4Hfbsxp5zsnQsajDdIA==, tarball: https://pkg.pr.new/cherry-markdown@2029}
-    version: 0.0.0-preview-c31b252
+  cherry-markdown@https://pkg.pr.new/cherry-markdown@2060:
+    resolution: {integrity: sha512-mNI+V2YxIN0EuvcC3LnEr+2WMECfuIfzu3PYSeLNUB6WEFledqh+Aa0q+r2goMdvNPFNa16Ati3LaFSMLp5LKQ==, tarball: https://pkg.pr.new/cherry-markdown@2060}
+    version: 0.0.0-preview-9afc6b6
     engines: {node: '>=22'}
 
   chevrotain@13.2.0:
@@ -5276,7 +5276,7 @@ snapshots:
 
   chalk@5.6.2: {}
 
-  cherry-markdown@https://pkg.pr.new/cherry-markdown@2029:
+  cherry-markdown@https://pkg.pr.new/cherry-markdown@2060:
     dependencies:
       '@codemirror/autocomplete': 6.20.3
       '@codemirror/commands': 6.10.4
