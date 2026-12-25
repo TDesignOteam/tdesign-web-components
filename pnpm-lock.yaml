@@ -13,8 +13,8 @@ catalogs:
       specifier: ^0.1.1
       version: 0.1.1
     cherry-markdown:
-      specifier: https://pkg.pr.new/cherry-markdown@b66176f
-      version: 0.0.0-preview-b66176f
+      specifier: 0.11.16
+      version: 0.11.16
     classnames:
       specifier: ^2.5.1
       version: 2.5.1
@@ -232,7 +232,7 @@ importers:
         version: 0.1.1(immer@10.2.0)
       cherry-markdown:
         specifier: catalog:runtime
-        version: https://pkg.pr.new/cherry-markdown@b66176f
+        version: 0.11.16
       immer:
         specifier: catalog:runtime
         version: 10.2.0
@@ -305,7 +305,7 @@ importers:
         version: link:../tdesign-web-components
       cherry-markdown:
         specifier: catalog:runtime
-        version: https://pkg.pr.new/cherry-markdown@b66176f
+        version: 0.11.16
       clsx:
         specifier: catalog:runtime
         version: 2.1.1
@@ -1657,9 +1657,8 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
-  cherry-markdown@https://pkg.pr.new/cherry-markdown@b66176f:
-    resolution: {integrity: sha512-b68KQhNScwcSQ75m9ell7bsZ2q8dcoeB3f7hyr0i1V66PBwxNXnBP3Ttnoc1HJ7id5PoN5Cg60IhncDqOGSJ+w==, tarball: https://pkg.pr.new/cherry-markdown@b66176f}
-    version: 0.0.0-preview-b66176f
+  cherry-markdown@0.11.16:
+    resolution: {integrity: sha512-HJS9FZkkS6DxA7E0Zx/5+Igx2yhZgp7888XxdUEg0wyuHO6+nQJbixSw4aukz+nDSKHovzDvGgM7sqxLKH+9tQ==}
     engines: {node: '>=22'}
 
   chevrotain@13.2.0:
@@ -5276,7 +5275,7 @@ snapshots:
 
   chalk@5.6.2: {}
 
-  cherry-markdown@https://pkg.pr.new/cherry-markdown@b66176f:
+  cherry-markdown@0.11.16:
     dependencies:
       '@codemirror/autocomplete': 6.20.3
       '@codemirror/commands': 6.10.4
