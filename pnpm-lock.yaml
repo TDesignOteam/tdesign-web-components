@@ -10,8 +10,8 @@ catalogs:
       specifier: ^2.11.8
       version: 2.11.8
     '@tdesign/ai-chat-engine':
-      specifier: ^0.1.1
-      version: 0.1.1
+      specifier: ^0.1.2
+      version: 0.1.2
     cherry-markdown:
       specifier: 0.11.16
       version: 0.11.16
@@ -229,7 +229,7 @@ importers:
     dependencies:
       '@tdesign/ai-chat-engine':
         specifier: catalog:runtime
-        version: 0.1.1(immer@10.2.0)
+        version: 0.1.2(immer@10.2.0)
       cherry-markdown:
         specifier: catalog:runtime
         version: 0.11.16
@@ -299,7 +299,7 @@ importers:
     dependencies:
       '@tdesign/ai-chat-engine':
         specifier: catalog:runtime
-        version: 0.1.1(immer@10.2.0)
+        version: 0.1.2(immer@10.2.0)
       '@tdesign/web-components':
         specifier: workspace:^
         version: link:../tdesign-web-components
@@ -1057,8 +1057,8 @@ packages:
     peerDependencies:
       tailwindcss: '>=3.0.0 || >=4.0.0 || insiders'
 
-  '@tdesign/ai-chat-engine@0.1.1':
-    resolution: {integrity: sha512-gmi3PxxVB9Sfst07OazdJqriPRZnA4y7am4qmj2U/RMFJxqN8L9fgxsRHv8ysNPO9wHzbIag/A0KVQ67AP1j4g==}
+  '@tdesign/ai-chat-engine@0.1.2':
+    resolution: {integrity: sha512-EIHlWlXhRG7laZwXyl/YtkxhZrj6jAvVYv+tURQLoclB7S12xgAkOpe6Yzqg5mYwkNVmItYum5jB5JfWcDPQ9w==}
     peerDependencies:
       immer: ^10.0.0
 
@@ -4605,7 +4605,7 @@ snapshots:
       postcss-selector-parser: 6.0.10
       tailwindcss: 3.4.19(tsx@4.23.1)(yaml@2.8.3)
 
-  '@tdesign/ai-chat-engine@0.1.1(immer@10.2.0)':
+  '@tdesign/ai-chat-engine@0.1.2(immer@10.2.0)':
     dependencies:
       '@json-render/core': 0.19.0
       immer: 10.2.0
