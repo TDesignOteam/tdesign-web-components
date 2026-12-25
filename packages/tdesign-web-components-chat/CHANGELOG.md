@@ -5,6 +5,11 @@ toc: false
 spline: explain
 ---
 
+## 🌈 1.3.5 `2026-12-25`
+
+- feat(ChatMessage): 支持 Markdown 中的 SVG 渲染及流式渐进绘制
+- feat(Chatbot): 支持 Markdown 中的 SVG 渲染及流式渐进绘制
+
 ## 🌈 1.3.4 `2026-11-25`
 
 ## 🌈 1.3.3 `2026-09-07`
