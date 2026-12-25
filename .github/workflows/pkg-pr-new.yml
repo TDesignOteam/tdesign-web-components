@@ -1,10 +1,17 @@
 name: pkg-pr-new
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize]
 
 jobs:
   build:
-    if: ${{ github.repository == 'TDesignOteam/tdesign-web-components' && !startsWith(github.head_ref, 'release/') }}
+    # 同仓提交已由 push 发布，只有 Fork 需要通过 PR 发布。
+    if: >-
+      github.repository == 'TDesignOteam/tdesign-web-components' &&
+      !startsWith(github.head_ref, 'release/') &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository)
     runs-on: ubuntu-latest
 
     steps:
