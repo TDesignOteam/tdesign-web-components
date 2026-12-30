@@ -63,7 +63,6 @@ function createSharedPlugins(monorepoRoot: string, generateEntry: boolean) {
 function createSharedUserConfig(
   options: LibViteOptions,
   monorepoRoot: string,
-  chatEsm = false,
 ): Pick<UserConfig, 'root' | 'oxc' | 'resolve' | 'define' | 'css' | 'logLevel'> {
   return {
     root: options.packageDir,
@@ -74,21 +73,7 @@ function createSharedUserConfig(
       'process.env.NODE_ENV': JSON.stringify('production'),
     },
     css: {
-      postcss: {
-        plugins: [
-          autoprefixer(),
-          {
-            postcssPlugin: 'preserve-cherry-icon-assets',
-            // 库模式默认内联字体。保留独立文件供 emitCherryIconFontAssets 复制到 dist。
-            Once(root) {
-              if (!chatEsm) return;
-              root.walkDecls('src', (decl) => {
-                decl.value = decl.value.replace(/(fonts\/ch-icon\.\w+)/g, '$1?no-inline');
-              });
-            },
-          },
-        ],
-      },
+      postcss: { plugins: [autoprefixer()] },
       preprocessorOptions: createLessPreprocessorOptions(monorepoRoot),
     },
     logLevel: 'warn',
@@ -98,9 +83,8 @@ function createSharedUserConfig(
 function createEsmConfig(options: LibViteOptions): UserConfig {
   const monorepoRoot = getWorkspaceRoot(options.packageDir);
 
-  const chatEsm = options.pkg.name.endsWith('-chat');
   return {
-    ...createSharedUserConfig(options, monorepoRoot, chatEsm),
+    ...createSharedUserConfig(options, monorepoRoot),
     build: {
       outDir: resolve(options.packageDir, 'esm'),
       ...BROWSER_BUILD_TARGET,
@@ -109,15 +93,12 @@ function createEsmConfig(options: LibViteOptions): UserConfig {
       sourcemap: true,
       minify: false,
       cssCodeSplit: true,
-      // 由使用方处理动态导入的预加载，避免二次打包重复声明 __vitePreload。
-      lib: chatEsm ? { entry: resolve(options.srcDir, 'index.ts'), formats: ['es'] } : false,
       rolldownOptions: {
         input: collectLibInputs(options.srcDir),
         external: createLibExternal(options.pkg),
         preserveEntrySignatures: 'strict',
         output: {
           format: 'es',
-          ...(chatEsm ? { assetFileNames: 'assets/[name]-[hash][extname]' } : {}),
           preserveModules: true,
           preserveModulesRoot: options.srcDir,
           banner: createBanner(options.pkg),
@@ -186,7 +167,7 @@ function createIifeConfig(options: LibViteOptions): UserConfig {
         },
       },
     },
-    plugins: [createComponentStylePlugin({ iife: true }), createPartAttributePlugin('Component')],
+    plugins: [createComponentStylePlugin(), createPartAttributePlugin('Component')],
   };
 }
 
