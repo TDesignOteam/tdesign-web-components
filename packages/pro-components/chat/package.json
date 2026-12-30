@@ -17,7 +17,8 @@
   "devDependencies": {
     "@tdesign/components": "workspace:^",
     "@tdesign/web-components-shared": "workspace:^",
-    "highlight.js": "^11.11.1"
+    "highlight.js": "^11.11.1",
+    "katex": "0.18.10"
   },
   "peerDependencies": {
     "@tdesign/components": "workspace:^",

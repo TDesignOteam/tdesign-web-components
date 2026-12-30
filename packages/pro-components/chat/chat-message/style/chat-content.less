@@ -162,11 +162,19 @@
         margin: var(--td-chat-md-katex-block-margin);
       }
 
+      &.katex-ready .katex-display {
+        margin: var(--td-chat-md-katex-block-margin, 1em 0);
+      }
+
       .katex {
         font: var(--td-chat-md-katex-font);
       }
 
-      .katex-html {
+      &.katex-ready .katex {
+        font: var(--td-chat-md-katex-font, normal 1.21em / 1.2 KaTeX_Main, "Times New Roman", serif);
+      }
+
+      &:not(.katex-ready) .katex-html {
         display: none;
       }
 

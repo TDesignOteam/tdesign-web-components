@@ -5,6 +5,7 @@ import CherryStream from 'cherry-markdown/dist/cherry-markdown.stream.esm.js';
 import { merge } from 'lodash-es';
 import { Component, createRef, signal, tag } from 'omi';
 
+import { applyKatexStyles } from '../md/katex';
 import { AddPartHook } from '../md/utils';
 
 import styles from '../style/chat-content.less';
@@ -128,6 +129,7 @@ export default class ChatCherryMDContent extends Component<TdChatMarkdownContent
 
     this.markdownOptions = merge(this.markdownOptions, options);
 
+    applyKatexStyles(this.mdRef.current, this.markdownOptions.engine?.syntax);
     this.initMarkdown();
     setExportparts(this);
   }

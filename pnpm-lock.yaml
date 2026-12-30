@@ -249,6 +249,9 @@ importers:
       highlight.js:
         specifier: ^11.11.1
         version: 11.11.1
+      katex:
+        specifier: 0.18.10
+        version: 0.18.10
 
   packages/shared:
     dependencies:
@@ -5368,8 +5371,7 @@ snapshots:
 
   commander@13.1.0: {}
 
-  commander@15.1.0:
-    optional: true
+  commander@15.1.0: {}
 
   commander@4.1.1: {}
 
@@ -6398,7 +6400,6 @@ snapshots:
   katex@0.18.10:
     dependencies:
       commander: 15.1.0
-    optional: true
 
   keyv@4.5.4:
     dependencies:
